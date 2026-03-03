@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Claude Themes Studio</title>
+    <link rel="stylesheet" href="ui.css" />
+  </head>
+  <body class="pink-ui popup-wrap">
+    <section class="popup-card">
+      <h1>GPThemes</h1>
+      <div class="setting-row compact"><span>Tema Aktif</span><label class="switch"><input id="enabled" type="checkbox"><span></span></label></div>
+      <label class="field">Preset<select id="preset"></select></label>
+      <div class="grid two">
+        <label class="field">Accent<input id="accent" type="color" /></label>
+        <label class="field">Text<input id="text" type="color" /></label>
+        <label class="field">User<input id="userBubble" type="color" /></label>
+        <label class="field">GPT<input id="assistantBubble" type="color" /></label>
+      </div>
+      <div class="actions">
+        <button id="save">Kaydet</button>
+        <button id="reset" class="ghost">Sıfırla</button>
+      </div>
+      <a class="link" href="options.html" target="_blank">Gelişmiş Özelleştirme</a>
+      <p id="status" class="status"></p>
+    </section>
+    <script src="defaults.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
