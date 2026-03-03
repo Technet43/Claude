@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Claude Themes Studio",
+  "description": "Claude arayüzünü tema, yazı tipi ve sohbet balonu stilleriyle özelleştirir.",
+  "version": "1.0.0",
+  "minimum_chrome_version": "114",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://claude.ai/*"
+  ],
+  "action": {
+    "default_title": "Claude Themes Studio",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://claude.ai/*"
+      ],
+      "js": [
+        "defaults.js",
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

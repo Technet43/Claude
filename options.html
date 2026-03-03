@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Claude Themes Studio - Customization</title>
+    <link rel="stylesheet" href="ui.css" />
+  </head>
+  <body class="pink-ui">
+    <main class="shell">
+      <aside class="rail card-soft">
+        <button class="rail-btn active" data-tab="tab-color">🎨</button>
+        <button class="rail-btn" data-tab="tab-font">🅵</button>
+        <button class="rail-btn" data-tab="tab-layout">⚙</button>
+      </aside>
+
+      <section class="panel-main">
+        <h1>GPThemes Customization</h1>
+
+        <div class="tabs">
+          <button class="tab active" data-tab="tab-color">Color</button>
+          <button class="tab" data-tab="tab-font">Font</button>
+          <button class="tab" data-tab="tab-layout">Layout</button>
+        </div>
+
+        <article id="tab-color" class="tab-pane active">
+          <div class="grid two">
+            <label class="field">Arka Plan<input id="bg" type="color" /></label>
+            <label class="field">Yüzey<input id="surface" type="color" /></label>
+            <label class="field">Metin<input id="text" type="color" /></label>
+            <label class="field">Soluk Metin<input id="muted" type="color" /></label>
+            <label class="field">Aksan<input id="accent" type="color" /></label>
+            <label class="field">Sınır<input id="border" type="color" /></label>
+            <label class="field">Asistan Balonu<input id="assistantBubble" type="color" /></label>
+            <label class="field">Kullanıcı Balonu<input id="userBubble" type="color" /></label>
+          </div>
+
+          <div class="info-box">Desteklenen format: #RGB / #RRGGBB. Diğer formatlar kaydedilirken HEX'e çevrilir.</div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Preset</strong>
+              <p>Hızlı başlangıç için tema şablonu seç.</p>
+            </div>
+            <select id="preset"></select>
+          </div>
+        </article>
+
+        <article id="tab-font" class="tab-pane">
+          <div class="grid two">
+            <label class="field">Font Family<input id="font" type="text" placeholder="Poppins, Inter, sans-serif" /></label>
+            <label class="field">Font Size<input id="fontSize" type="text" placeholder="16px" /></label>
+            <label class="field">Line Height<input id="lineHeight" type="text" placeholder="1.45" /></label>
+            <label class="field">Letter Spacing<input id="letterSpacing" type="text" placeholder="0px" /></label>
+            <label class="field">Radius<input id="radius" type="text" placeholder="18px" /></label>
+          </div>
+        </article>
+
+        <article id="tab-layout" class="tab-pane">
+          <div class="setting-row"><span>Chat Full Width</span><label class="switch"><input id="chatFullWidth" type="checkbox"><span></span></label></div>
+          <div class="setting-row"><span>Sync Prompt Width</span><label class="switch"><input id="syncPromptWidth" type="checkbox"><span></span></label></div>
+          <div class="setting-row"><span>Hide Header</span><label class="switch"><input id="hideHeader" type="checkbox"><span></span></label></div>
+          <div class="setting-row"><span>Hide Footer</span><label class="switch"><input id="hideFooter" type="checkbox"><span></span></label></div>
+          <div class="setting-row"><span>Hide Upgrade Chip</span><label class="switch"><input id="hideUpgradeChip" type="checkbox"><span></span></label></div>
+          <div class="setting-row"><span>Expand Chatbox</span><label class="switch"><input id="expandChatbox" type="checkbox"><span></span></label></div>
+          <div class="setting-row"><span>User Bubble Visible</span><label class="switch"><input id="userBubbleVisible" type="checkbox"><span></span></label></div>
+          <div class="setting-row"><span>GPT Bubble Visible</span><label class="switch"><input id="assistantBubbleVisible" type="checkbox"><span></span></label></div>
+
+          <div class="setting-row">
+            <span>Scrolldown Button Align</span>
+            <select id="scrollButtonAlign">
+              <option value="left">Left</option>
+              <option value="center">Center</option>
+              <option value="right">Right</option>
+            </select>
+          </div>
+        </article>
+
+        <article class="tab-pane active-always">
+          <label class="field">Custom CSS<textarea id="customCss" rows="6" placeholder=".selector { opacity: .95; }"></textarea></label>
+          <div class="preview" id="miniPreview">
+            <div class="bubble assistant">GPT bubble</div>
+            <div class="bubble user">User bubble</div>
+          </div>
+        </article>
+
+        <div class="actions">
+          <button id="save">Kaydet</button>
+          <button id="reset" class="ghost">Reset</button>
+        </div>
+        <p id="status" class="status"></p>
+      </section>
+    </main>
+
+    <script src="defaults.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>
